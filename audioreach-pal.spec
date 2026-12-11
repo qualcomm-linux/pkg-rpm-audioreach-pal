@@ -2,13 +2,12 @@
 %global _lto_cflags %{nil}
 
 Name:           audioreach-pal
-Version:        1.0.3
-Release:        2%{?dist}
+Version:        2.2.1
+Release:        1%{?dist}
 Summary:        AudioReach Platform Adaptation Layer library
 License:        BSD-3-Clause-Clear
 URL:            https://github.com/AudioReach/audioreach-pal
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
-Patch0:         0001-pal-add-FNN-DOA-estimate-monitor-param-with-timestam.patch
 
 ExclusiveArch:  aarch64
 
@@ -83,6 +82,13 @@ find %{buildroot} -name '*.la' -delete
 %{_libdir}/libsession_utils_config.a
 
 %changelog
+* Fri Dec 11 2026 Febin Francis <ffrancis@qti.qualcomm.com> - 2.2.1-1
+- Update to 2.2.1
+- Add Maili, Talos Lyra and Nord RRD audio configs
+- Update Glymur SVA use cases and add the DP audio config
+- Add the FNN+ DOA estimate monitor param and PAL_STREAM_RAW usecase
+- Drop the FNN+ DOA patch, it is part of 2.2.1
+
 * Fri Oct 30 2026 Karthik S <karthik.s@oss.qualcomm.com> - 1.0.3-2
 - Adds PAL_PARAM_ID_FNN_PLUS_DOA_ESTIMATE_MONITOR_WITH_TIMESTAMP
   support so clients can query active-talker DOA, polar activity,
